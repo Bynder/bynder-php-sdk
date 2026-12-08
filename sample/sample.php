@@ -42,7 +42,7 @@ if($token === null) {
         'meta.assetbank:read',
         'asset.usage:read',
         'asset.usage:write',
-    ]) . "\n\n";
+    ], null, true) . "\n\n";
 
     $code = readline('Enter code: ');
 

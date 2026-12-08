@@ -28,7 +28,7 @@ try {
                 'asset.usage:write',
                 'collection:read',
                 'collection:write'
-            ]) . "\n\n";
+            ], null, true) . "\n\n";
 
         $code = readline('Enter code: ');
 

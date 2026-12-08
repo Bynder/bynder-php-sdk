@@ -97,6 +97,11 @@ with OAuth2 Configuration and make call to get a token via:
 
 `$bynder->getAccessTokenClientCredentials();`
 
+For the authorization code flow, PKCE (code verifier/code challenge) is optional and disabled by default.
+Pass `true` as the third argument to enable it:
+
+`$bynder->getAuthorizationUrl($scope, $state, true);`
+
 Sample file found in `sample/OAuthClientCredentialsSample.php`.
 
 `php OAuthClientCredentialsSample.php`
@@ -109,7 +114,7 @@ Handles the process of generating and setting the access token required for the
 requests to the API. Also has calls related to users.
 ```php
     getAssetBankManager();
-    getAuthorizationUrl();
+    getAuthorizationUrl($scope, $state = null, $usePkce = false);
     getAccessToken();
     getUsers();
     getUser($userId, $query);

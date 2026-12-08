@@ -70,23 +70,27 @@ class BynderOauthProvider extends AbstractProvider
     }
 
     /**
-     * Builds the authorization URL with code challenge and state.
+     * Builds the authorization URL with state and, unless disabled, a PKCE code challenge.
      *
-     * @param array $options
+     * @param array $options Supports 'scope', 'state' and 'use_pkce' (bool, default false)
      * @return string
      */
     public function getAuthorizationUrl(array $options = [])
     {
-        $this->codeVerifier = $this->generate_random_code_verifier();
-        $codeChallenge = $this->generate_code_challenge($this->codeVerifier);
-        $options = [
-            'code_challenge' => $codeChallenge,
-            'code_challenge_method' => self::CODE_CHALLENGE_METHOD,
+        $usePkce = !empty($options['use_pkce']);
+        $authOptions = [
             'scope' => isset($options['scope']) ? $options['scope'] : $this->getDefaultScopes(),
             'response_type' => 'code',
             'state' => isset($options['state']) ? $options['state'] : $this->generate_random_code_verifier(),
         ];
-        return parent::getAuthorizationUrl($options);
+        if ($usePkce) {
+            $this->codeVerifier = $this->generate_random_code_verifier();
+            $authOptions['code_challenge'] = $this->generate_code_challenge($this->codeVerifier);
+            $authOptions['code_challenge_method'] = self::CODE_CHALLENGE_METHOD;
+        } else {
+            $this->codeVerifier = null;
+        }
+        return parent::getAuthorizationUrl($authOptions);
     }
 
     /**
