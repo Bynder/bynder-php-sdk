@@ -54,14 +54,16 @@ class BynderClient
      *
      * @param array $scope Custom scopes can be passed to override the defaults
      * @param string $state Custom state can be passed to override the default random generation
+     * @param bool $usePkce Set to true to include a PKCE code challenge (code verifier/challenge); disabled by default
      *
      * @return string
      */
-    public function getAuthorizationUrl(array $scope, $state = null)
+    public function getAuthorizationUrl(array $scope, $state = null, $usePkce = false)
     {
         return $this->requestHandler->getAuthorizationUrl([
             'state' => $state,
-            'scope' => implode(' ', $scope)
+            'scope' => implode(' ', $scope),
+            'use_pkce' => $usePkce
         ]);
     }
 
